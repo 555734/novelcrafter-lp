@@ -13,16 +13,34 @@
         h1, h2, h3 {
             font-family: 'Noto Serif JP', serif;
         }
+        /* フォーム送信後のメッセージスタイル */
+        #form-container {
+            position: relative;
+        }
+        #success-message {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(17, 24, 39, 0.95); /* bg-gray-900 with opacity */
+            color: white;
+            padding: 2rem;
+            border-radius: 0.5rem; /* rounded-lg */
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
     </style>
 </head>
 <body class="bg-gray-900 text-white">
 
-    <!-- Header -->
+    <!-- (ヒーローセクションと特徴セクションは変更なし) -->
     <header class="container mx-auto px-6 py-4">
         <h1 class="text-2xl font-bold">Novelcrafter</h1>
     </header>
-
-    <!-- Hero Section -->
     <main class="container mx-auto px-6 py-16 md:py-24 text-center">
         <h2 class="text-3xl md:text-5xl font-bold leading-tight mb-4">
             また設定の矛盾を、<br class="md:hidden">読者に指摘されましたか？
@@ -36,41 +54,24 @@
             無料で事前登録する
         </a>
     </main>
-
-    <!-- Features Section -->
     <section class="bg-gray-800 py-20">
         <div class="container mx-auto px-6">
             <h3 class="text-3xl font-bold text-center mb-12">Excelやテキストファイルでの管理は、もう限界。</h3>
             <div class="grid md:grid-cols-3 gap-10">
-                <!-- Feature 1 -->
                 <div class="bg-gray-900 p-8 rounded-lg">
-                    <div class="text-indigo-400 mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
-                    </div>
+                    <div class="text-indigo-400 mb-4"><svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg></div>
                     <h4 class="text-xl font-bold mb-2">設定・伏線のカード化</h4>
-                    <p class="text-gray-400">
-                        登場人物、世界観、伏線をカード形式で一元管理。設定が散らばる悪夢から解放され、物語の矛盾を防ぎます。
-                    </p>
+                    <p class="text-gray-400">登場人物、世界観、伏線をカード形式で一元管理。設定が散らばる悪夢から解放され、物語の矛盾を防ぎます。</p>
                 </div>
-                <!-- Feature 2 -->
                 <div class="bg-gray-900 p-8 rounded-lg">
-                    <div class="text-indigo-400 mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
-                    </div>
+                    <div class="text-indigo-400 mb-4"><svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg></div>
                     <h4 class="text-xl font-bold mb-2">プロットと設定の連携</h4>
-                    <p class="text-gray-400">
-                        エピソードごとのプロットと、関連する設定カードを直感的に紐付け。時系列の整理や伏線の回収が驚くほど簡単になります。
-                    </p>
+                    <p class="text-gray-400">エピソードごとのプロットと、関連する設定カードを直感的に紐付け。時系列の整理や伏線の回収が驚くほど簡単になります。</p>
                 </div>
-                <!-- Feature 3 -->
                 <div class="bg-gray-900 p-8 rounded-lg">
-                    <div class="text-indigo-400 mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
-                    </div>
+                    <div class="text-indigo-400 mb-4"><svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg></div>
                     <h4 class="text-xl font-bold mb-2">矛盾アラート機能 (開発中)</h4>
-                    <p class="text-gray-400">
-                        「このキャラ、この時代にはまだ生まれていないはず…」そんな致命的なミスをAIが指摘。読者からの厳しいツッコミを未然に防ぎます。
-                    </p>
+                    <p class="text-gray-400">「このキャラ、この時代にはまだ生まれていないはず…」そんな致命的なミスをAIが指摘。読者からの厳しいツッコミを未然に防ぎます。</p>
                 </div>
             </div>
         </div>
@@ -84,31 +85,43 @@
                 今すぐ事前登録して、リリース情報を誰よりも早く受け取りましょう。<br>
                 執筆のストレスを減らし、創作活動そのものに集中できる環境を提供します。
             </p>
-            <!--
-                NOTE FOR DEVELOPER:
-                This is a sample form. You need to replace this with a real form service
-                like Google Forms, Tally, or your own backend endpoint.
-            -->
-            <div class="max-w-md mx-auto">
-                <div class="flex flex-col sm:flex-row gap-4">
-                    <input type="email" placeholder="メールアドレス" class="w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500" disabled>
-                    <button class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300 w-full sm:w-auto" disabled>
-                        登録する (現在準備中)
-                    </button>
+            <div id="form-container" class="max-w-md mx-auto">
+                <form id="pre-register-form" action="https://docs.google.com/forms/d/18bpCD14XWdVJHVgAammYrA_3OIiCYASVgpkJg8J9cQ4/formResponse" method="POST" target="hidden_iframe" onsubmit="submitted=true;">
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <input type="email" name="entry.757881371" placeholder="メールアドレス" class="w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                        <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300 w-full sm:w-auto">
+                            無料で事前登録する
+                        </button>
+                    </div>
+                </form>
+                <div id="success-message">
+                    <h4 class="text-2xl font-bold mb-4">ご登録ありがとうございます！</h4>
+                    <p>リリースまで今しばらくお待ちください。<br>最新情報はご登録いただいたメールアドレスにお送りします。</p>
                 </div>
-                <p class="text-xs text-gray-500 mt-4">
-                    ※これは需要調査のためのデモページです。実際に登録はできません。
-                </p>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
+    <!-- (フッターは変更なし) -->
     <footer class="bg-gray-800 py-6">
         <div class="container mx-auto px-6 text-center text-gray-500">
             &copy; 2025 Novelcrafter. All rights reserved.
         </div>
     </footer>
 
+    <!-- Google Form送信をバックグラウンドで処理するための非表示iframe -->
+    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+    <script type="text/javascript">
+        var submitted = false;
+        const form = document.getElementById('pre-register-form');
+        const successMessage = document.getElementById('success-message');
+        form.addEventListener('submit', () => {
+            // フォームが送信されたら、すぐにメッセージを表示
+            setTimeout(() => {
+                form.style.display = 'none';
+                successMessage.style.display = 'flex';
+            }, 100); // 100ミリ秒の遅延
+        });
+    </script>
 </body>
 </html>
